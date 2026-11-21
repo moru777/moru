@@ -1,257 +1,1248 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cybersecurity Resources</title>
 
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <title>Cybersecurity Resources | Moru</title>
+    <meta name="description" content="A curated cybersecurity knowledge hub featuring learning resources, security frameworks, practical labs, research references and African cybersecurity communities.">
+    <meta name="keywords" content="Cybersecurity, Africa, Application Security, Cloud Security, Cybersecurity Learning, Digital Security, Moru">
 
-    <!-- Font Awesome -->
-    <script src="https://kit.fontawesome.com/your_kit_id.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --accent: #00e5ff;
-            --bg: #121212;
-            --card-bg: #1f1f1f;
-            --text-color: #e0e0e0;
-            --muted: #b0b0b0;
+            --bg: #0a0f12;
+            --surface: #141c20;
+            --surface-2: #1c282d;
+            --accent: #00e676;
+            --text: #e0e7e9;
+            --muted: #a5b2b8;
+            --border: #29373c;
+            --shadow: 0 18px 45px rgba(0,0,0,.25);
         }
+
         * {
             box-sizing: border-box;
-        }
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: var(--bg);
-            color: var(--text-color);
             margin: 0;
-            padding: 20px;
-            animation: fadeInBody 1s ease-in;
+            padding: 0;
         }
-        h1 {
-            color: var(--accent);
-            font-size: 2.5em;
-            text-align: center;
-            margin-bottom: 40px;
-            animation: slideDown 0.8s ease-in-out;
+
+        html {
+            scroll-behavior: smooth;
         }
-        ul {
-            list-style-type: none;
-            padding-left: 20px;
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background:
+                radial-gradient(circle at 10% 5%, rgba(0,230,118,.07), transparent 28rem),
+                radial-gradient(circle at 90% 40%, rgba(0,230,118,.035), transparent 25rem),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.75;
         }
-        li {
-            margin: 10px 0;
-            font-size: 1rem;
-            position: relative;
-            padding-left: 1.5em;
-        }
-        li::before {
-            content: "🔒";
-            position: absolute;
-            left: 0;
-        }
+
         a {
-            text-decoration: none;
-            color: #1e90ff;
-            font-weight: bold;
-            border-bottom: 2px solid transparent;
-            transition: color 0.3s, border-color 0.3s;
+            color: inherit;
         }
-        a:hover {
+
+        /* NAVIGATION */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10,15,18,.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 5%;
+        }
+
+        .header-inner {
+            max-width: 1240px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: .16em;
+        }
+
+        .brand span {
             color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px 24px;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .87rem;
+            font-weight: 600;
+            transition: color .25s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--accent);
+        }
+
+        /* MAIN LAYOUT */
+
+        .container {
+            width: min(1180px, 92%);
+            margin: 48px auto 70px;
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(30px, 6vw, 65px);
+            background: linear-gradient(135deg, #141c20, #1c282d);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .hero::after {
+            content: "</>";
+            position: absolute;
+            right: 30px;
+            bottom: -35px;
+            color: rgba(0,230,118,.055);
+            font: 800 clamp(7rem, 17vw, 13rem)/1 'Roboto Mono', monospace;
+            pointer-events: none;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font: 400 .76rem 'Roboto Mono', monospace;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            max-width: 800px;
+            color: #fff;
+            font: 600 clamp(2.2rem, 5vw, 3.7rem)/1.15 'Playfair Display', serif;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            position: relative;
+            z-index: 1;
+            max-width: 790px;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .hero-tags {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .hero-tags span {
+            padding: 6px 12px;
+            color: var(--accent);
+            background: rgba(0,230,118,.07);
+            border: 1px solid rgba(0,230,118,.2);
+            border-radius: 30px;
+            font-size: .76rem;
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            display: grid;
+            grid-template-columns: 1.3fr .7fr;
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .intro-text,
+        .intro-note {
+            padding: 25px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .intro h2 {
+            color: #fff;
+            font: 600 1.45rem 'Playfair Display', serif;
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            color: var(--muted);
+            font-size: .91rem;
+        }
+
+        .intro-note {
+            border-left: 3px solid var(--accent);
+        }
+
+        .intro-note strong {
+            display: block;
+            color: var(--accent);
+            margin-bottom: 9px;
+        }
+
+        /* SEARCH */
+
+        .search-area {
+            margin: 35px 0;
+        }
+
+        .search-area h2 {
+            color: #fff;
+            font: 600 1.5rem 'Playfair Display', serif;
+            margin-bottom: 12px;
+        }
+
+        .search-area p {
+            color: var(--muted);
+            font-size: .9rem;
+            margin-bottom: 15px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 5px 16px;
+            transition: border-color .25s;
+        }
+
+        .search-box:focus-within {
             border-color: var(--accent);
         }
-        .section {
-            max-width: 800px;
-            margin: 0 auto 40px;
-            padding: 0 10px;
-        }
-        .back-link {
-            display: block;
-            margin-top: 30px;
-            text-align: center;
+
+        .search-box span {
             color: var(--accent);
-            font-weight: bold;
-            transition: transform 0.3s;
+            font-size: 1.2rem;
         }
-        .back-link:hover {
-            transform: translateX(-5px);
+
+        .search-box input {
+            width: 100%;
+            padding: 13px 0;
+            color: var(--text);
+            background: transparent;
+            border: none;
+            outline: none;
+            font: inherit;
+            font-size: .92rem;
         }
-        details {
-            background: var(--card-bg);
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            margin-bottom: 20px;
-            transition: all 0.4s ease;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 0.8s ease forwards;
-            animation-delay: var(--delay, 0s);
+
+        .search-box input::placeholder {
+            color: #77868c;
         }
-        details[open] summary::after {
+
+        #noResults {
+            display: none;
+            margin-top: 18px;
+            padding: 18px;
+            color: var(--muted);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        /* RESOURCE SECTIONS */
+
+        .section-heading {
+            margin: 45px 0 17px;
+        }
+
+        .section-heading .eyebrow {
+            margin-bottom: 7px;
+        }
+
+        .section-heading h2 {
+            color: #fff;
+            font: 600 1.8rem 'Playfair Display', serif;
+        }
+
+        .section-heading p {
+            max-width: 760px;
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .resource-card {
+            margin-bottom: 16px;
+            padding: 22px 25px;
+            background: linear-gradient(145deg, var(--surface), rgba(20,28,32,.85));
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            transition: border-color .25s, transform .25s;
+        }
+
+        .resource-card:hover {
+            border-color: rgba(0,230,118,.45);
+            transform: translateY(-2px);
+        }
+
+        details summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .summary-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .resource-icon {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 43px;
+            height: 43px;
+            color: var(--accent);
+            background: rgba(0,230,118,.08);
+            border: 1px solid rgba(0,230,118,.18);
+            border-radius: 10px;
+            font-size: 1.2rem;
+        }
+
+        .summary-text h3 {
+            color: var(--text);
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .summary-text small {
+            color: var(--muted);
+            font-size: .77rem;
+        }
+
+        .arrow {
+            color: var(--accent);
+            font-size: 1.1rem;
+            transition: transform .25s;
+        }
+
+        details[open] .arrow {
             transform: rotate(180deg);
         }
-        summary {
-            font-size: 1.3em;
-            font-weight: 600;
-            cursor: pointer;
-            color: var(--accent);
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+
+        .resource-content {
+            padding: 20px 0 2px 58px;
+            border-top: 1px solid var(--border);
+            margin-top: 18px;
         }
-        summary::after {
-            content: '\25BC';
-            font-size: 0.8em;
-            transition: transform 0.3s;
-        }
-        p {
-            margin-top: 10px;
+
+        .resource-content > p {
             color: var(--muted);
+            font-size: .88rem;
+            margin-bottom: 15px;
         }
 
-        .tech-img-container {
-            animation: fadeInUpImage 1s ease forwards;
-            opacity: 0;
-            transform: translateY(30px);
+        .resource-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px;
+            list-style: none;
         }
 
-        @keyframes fadeInUpImage {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .resource-list li {
+            padding: 13px;
+            background: var(--surface-2);
+            border: 1px solid rgba(41,55,60,.8);
+            border-radius: 9px;
         }
 
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .resource-list a {
+            color: var(--accent);
+            font-size: .87rem;
+            font-weight: 600;
+            text-decoration: none;
+            overflow-wrap: anywhere;
         }
-        @keyframes fadeInBody {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
+
+        .resource-list a:hover {
+            text-decoration: underline;
         }
-        @keyframes slideDown {
-            from {
-                transform: translateY(-30px);
-                opacity: 0;
+
+        .resource-list p {
+            color: var(--muted);
+            font-size: .78rem;
+            margin-top: 5px;
+            line-height: 1.6;
+        }
+
+        .resource-label {
+            display: inline-block;
+            margin-top: 7px;
+            color: #b5c3c8;
+            font: 400 .68rem 'Roboto Mono', monospace;
+        }
+
+        /* FEATURED AFRICA SECTION */
+
+        .africa-feature {
+            position: relative;
+            overflow: hidden;
+            margin: 40px 0;
+            padding: clamp(25px, 5vw, 42px);
+            background: linear-gradient(130deg, rgba(0,230,118,.09), var(--surface) 65%);
+            border: 1px solid rgba(0,230,118,.28);
+            border-radius: 16px;
+        }
+
+        .africa-feature h2 {
+            color: #fff;
+            font: 600 1.8rem 'Playfair Display', serif;
+            margin-bottom: 12px;
+        }
+
+        .africa-feature > p {
+            max-width: 800px;
+            color: var(--muted);
+            font-size: .92rem;
+            margin-bottom: 22px;
+        }
+
+        .africa-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .africa-link {
+            display: block;
+            padding: 17px;
+            color: var(--text);
+            background: rgba(10,15,18,.65);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            text-decoration: none;
+            transition: border-color .25s, transform .25s;
+        }
+
+        .africa-link:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .africa-link strong {
+            display: block;
+            color: var(--accent);
+            margin-bottom: 5px;
+            font-size: .91rem;
+        }
+
+        .africa-link span {
+            display: block;
+            color: var(--muted);
+            font-size: .79rem;
+            line-height: 1.6;
+        }
+
+        /* GUIDANCE NOTE */
+
+        .guidance {
+            margin-top: 35px;
+            padding: 25px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 12px;
+        }
+
+        .guidance h2 {
+            color: var(--accent);
+            font: 600 1.3rem 'Playfair Display', serif;
+            margin-bottom: 10px;
+        }
+
+        .guidance p {
+            color: var(--muted);
+            font-size: .87rem;
+        }
+
+        /* FOOTER */
+
+        .back-link {
+            display: inline-block;
+            margin: 35px 0 0;
+            padding: 11px 18px;
+            color: var(--bg);
+            background: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: .88rem;
+            font-weight: 700;
+            transition: transform .25s, background .25s;
+        }
+
+        .back-link:hover {
+            background: #43f49a;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            padding: 23px 15px;
+            background: #0d1417;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            text-align: center;
+            font-size: .82rem;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .intro {
+                grid-template-columns: 1fr;
             }
-            to {
-                transform: translateY(0);
-                opacity: 1;
+
+            .header-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav ul {
+                justify-content: flex-start;
             }
         }
 
         @media (max-width: 600px) {
-            h1 {
-                font-size: 1.8em;
+            .container {
+                margin-top: 25px;
             }
-            summary {
-                font-size: 1.1em;
+
+            .hero {
+                padding: 28px 22px;
             }
-            li {
-                font-size: 0.95rem;
+
+            .resource-card {
+                padding: 18px;
+            }
+
+            .resource-content {
+                padding-left: 0;
+            }
+
+            .resource-list,
+            .africa-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-text h3 {
+                font-size: .9rem;
+            }
+
+            .summary-left {
+                gap: 10px;
+            }
+
+            .resource-icon {
+                width: 38px;
+                height: 38px;
+            }
+
+            nav ul {
+                gap: 9px 16px;
+            }
+
+            nav a {
+                font-size: .8rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
             }
         }
     </style>
 </head>
+
 <body>
-    <h1>Choose a Resource:</h1>
 
-    <!-- Tech Image Section -->
-    <div class="tech-img-container" style="text-align: center; margin-bottom: 30px;">
-        <img src="images/tech.jpg" alt="Cybersecurity Tech" style="max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+<header>
+    <div class="header-inner">
+        <a href="index.html" class="brand">MORU<span>.</span></a>
+
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Community</a></li>
+                <li><a href="about.html">About MORU</a></li>
+                <li><a href="resources.html" class="active">Resources</a></li>
+                <li><a href="challenges.html">Challenges</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+        <div class="eyebrow">Knowledge • Research • Development</div>
+
+        <h1>Cybersecurity <span>Knowledge Hub.</span></h1>
+
+        <p>
+            A curated collection of cybersecurity learning materials, technical
+            references, practical training environments, research resources and
+            professional communities. Explore trusted sources, strengthen your
+            understanding and develop skills that contribute to a safer digital world.
+        </p>
+
+        <div class="hero-tags">
+            <span>Application Security</span>
+            <span>Cloud Security</span>
+            <span>Defensive Security</span>
+            <span>Digital Trust</span>
+            <span>Africa's Cyber Ecosystem</span>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro">
+
+        <div class="intro-text">
+            <h2>Resources for continuous learning</h2>
+
+            <p>
+                Cybersecurity is a broad discipline that requires continuous
+                learning and practical understanding. This collection brings
+                together selected resources covering security fundamentals,
+                application development, cloud environments, digital
+                infrastructure, governance and incident response.
+            </p>
+
+            <p style="margin-top:12px;">
+                Whether you are a student, developer, system administrator,
+                auditor, researcher or security professional, the aim is to
+                make useful knowledge easier to discover.
+            </p>
+        </div>
+
+        <div class="intro-note">
+            <strong>Our approach</strong>
+
+            <p>
+                Quality over quantity. Resources are selected for their
+                educational value, relevance, credibility and usefulness
+                to people developing cybersecurity knowledge.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- SEARCH -->
+
+    <section class="search-area">
+        <h2>Explore the collection</h2>
+
+        <p>
+            Search by topic, technology, platform or area of interest.
+        </p>
+
+        <div class="search-box">
+            <span>⌕</span>
+            <input
+                type="search"
+                id="resourceSearch"
+                placeholder="Search resources... e.g. cloud security, OWASP, incident response"
+                aria-label="Search cybersecurity resources"
+            >
+        </div>
+
+        <div id="noResults">
+            No matching resources found. Try another keyword.
+        </div>
+    </section>
+
+    <!-- FOUNDATIONS -->
+
+    <div class="section-heading">
+        <div class="eyebrow">01 / Start here</div>
+        <h2>Cybersecurity Foundations</h2>
+        <p>
+            Build a strong understanding of cybersecurity principles,
+            professional skills, security awareness and core technical concepts.
+        </p>
     </div>
 
-    <div class="section">
-        <details style="--delay: .1s">
-            <summary>Cybersecurity Events Worldwide 2025</summary>
-            <p>Explore top cybersecurity events and hackathons across the globe:</p>
-            <ul>
-                <li><a href="#">DEF CON 33 – August 7-10, 2025 – Las Vegas, USA</a></li>
-                <li><a href="#">Black Hat Europe – December 2025 – London, UK</a></li>
-                <li><a href="#">RSA Conference – May 5-8, 2025 – San Francisco, USA</a></li>
-                <li><a href="#">HITB Security Conference – October 2025 – Amsterdam, Netherlands</a></li>
-                <li><a href="#">OWASP Global AppSec – September 2025 – Washington DC, USA</a></li>
-            </ul>
-        </details>
+    <details class="resource-card">
+        <summary>
+            <div class="summary-left">
+                <div class="resource-icon">⌘</div>
+                <div class="summary-text">
+                    <h3>Fundamentals and Learning Pathways</h3>
+                    <small>Foundations • Skills • Professional Development</small>
+                </div>
+            </div>
+            <span class="arrow">⌄</span>
+        </summary>
 
-        <details style="--delay: .2s">
-            <summary>Cybersecurity Events in Africa 2025</summary>
-            <p>Stay updated with the latest cybersecurity conferences, workshops, and hackathons happening across Africa:</p>
-            <ul>
-                <li><a href="#">CyberAfrica Conference 2025 – March 15, 2025 – Kigali, Rwanda</a></li>
-                <li><a href="#">Africa Cybersecurity Summit – June 20, 2025 – Nairobi, Kenya</a></li>
-                <li><a href="#">Cybersecurity East Africa 2025 – August 12, 2025 – Dar Es Salaam, Tanzania</a></li>
-                <li><a href="#">West African Cybersecurity Forum – September 8, 2025 – Lagos, Nigeria</a></li>
-            </ul>
-        </details>
+        <div class="resource-content">
+            <p>
+                Useful starting points for understanding the cybersecurity
+                profession and building a structured learning journey.
+            </p>
 
-        <details style="--delay: .3s">
-            <summary>Advanced Cybersecurity Ebooks</summary>
-            <p>Download free and premium eBooks covering various aspects of cybersecurity:</p>
-            <ul>
-                <li><a href="https://www.amazon.com/Network-Security-Assessment-Chris-McNab/dp/149191095X" target="_blank">Network Security Assessment by Chris McNab</a></li>
-                <li><a href="https://www.nostarch.com/hacking2.htm" target="_blank">The Art of Exploitation (2nd Ed) by Jon Erickson</a></li>
-                <li><a href="https://www.amazon.com/Blue-Team-Handbook-condensed-responder/dp/1500734756" target="_blank">Blue Team Handbook</a></li>
-                <li><a href="https://github.com/Hack-with-Github/Awesome-Hacking" target="_blank">Awesome Hacking Books (GitHub List)</a></li>
-                <li><a href="https://www.sans.org/white-papers/" target="_blank">SANS Institute Whitepapers</a></li>
-            </ul>
-        </details>
+            <ul class="resource-list">
+                <li>
+                    <a href="https://www.nist.gov/itl/applied-cybersecurity/nice/free-and-low-cost-online-cybersecurity-learning-content" target="_blank" rel="noopener noreferrer">NIST NICE Learning Resources</a>
+                    <p>Free and low-cost cybersecurity education and training resources.</p>
+                    <span class="resource-label">Learning directory</span>
+                </li>
 
-        <details style="--delay: .4s">
-            <summary>Latest Cybersecurity Blog Articles</summary>
-            <p>Explore insightful articles from cybersecurity professionals and enthusiasts:</p>
-            <ul>
-                <li><a href="https://www.kaspersky.com/blog" target="_blank">Kaspersky Daily</a></li>
-                <li><a href="https://www.schneier.com/" target="_blank">Schneier on Security</a></li>
-                <li><a href="https://blog.rapid7.com/" target="_blank">Rapid7 Blog</a></li>
-                <li><a href="https://www.darkreading.com/" target="_blank">Dark Reading</a></li>
-                <li><a href="https://blogs.cisco.com/security" target="_blank">Cisco Security Blog</a></li>
-            </ul>
-        </details>
+                <li>
+                    <a href="https://www.nist.gov/itl/applied-cybersecurity/nice" target="_blank" rel="noopener noreferrer">NIST NICE Framework</a>
+                    <p>Explore cybersecurity work roles, tasks, knowledge and skills.</p>
+                    <span class="resource-label">Career framework</span>
+                </li>
 
-        <details style="--delay: .5s">
-            <summary>Cybersecurity Practice Labs</summary>
-            <p>Enhance your hands-on skills with interactive cybersecurity training labs and platforms:</p>
-            <ul>
-                <li><a href="https://tryhackme.com/" target="_blank">TryHackMe</a></li>
-                <li><a href="https://www.hackthebox.com/" target="_blank">Hack The Box</a></li>
-                <li><a href="https://attackdefense.com/" target="_blank">AttackDefense</a></li>
-                <li><a href="https://www.root-me.org/" target="_blank">Root Me</a></li>
-                <li><a href="https://www.cybrary.it/" target="_blank">Cybrary</a></li>
-            </ul>
-        </details>
+                <li>
+                    <a href="https://learn.microsoft.com/en-us/security/" target="_blank" rel="noopener noreferrer">Microsoft Security Learning</a>
+                    <p>Training on identity, data protection, threat detection and cloud security.</p>
+                    <span class="resource-label">Training and documentation</span>
+                </li>
 
-        <a class="back-link" href="index.html">← Go Back to Home</a>
+                <li>
+                    <a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener noreferrer">CISA Secure Our World</a>
+                    <p>Practical cybersecurity awareness and everyday security guidance.</p>
+                    <span class="resource-label">Security awareness</span>
+                </li>
+            </ul>
+        </div>
+    </details>
+
+    <!-- APPLICATION SECURITY -->
+
+    <div class="section-heading">
+        <div class="eyebrow">02 / Build securely</div>
+        <h2>Application and Web Security</h2>
+        <p>
+            Understand secure software development, common application
+            weaknesses, security testing concepts and defensive coding practices.
+        </p>
     </div>
 
-    <script>
-        // Animate each <details> as they enter viewport
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.animationPlayState = 'running';
+    <details class="resource-card">
+        <summary>
+            <div class="summary-left">
+                <div class="resource-icon">⌘</div>
+                <div class="summary-text">
+                    <h3>Application Security References</h3>
+                    <small>OWASP • Secure Coding • Web Security</small>
+                </div>
+            </div>
+            <span class="arrow">⌄</span>
+        </summary>
+
+        <div class="resource-content">
+            <p>
+                Important references for developers, application security
+                engineers, testers and professionals working to improve
+                software security.
+            </p>
+
+            <ul class="resource-list">
+                <li>
+                    <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer">OWASP Top 10</a>
+                    <p>A widely used awareness document covering major web application security risks.</p>
+                    <span class="resource-label">Application security</span>
+                </li>
+
+                <li>
+                    <a href="https://cheatsheetseries.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP Cheat Sheet Series</a>
+                    <p>Practical guidance for secure application design and implementation.</p>
+                    <span class="resource-label">Secure development</span>
+                </li>
+
+                <li>
+                    <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web Security Academy</a>
+                    <p>Free learning materials covering web security concepts and authorized practice exercises.</p>
+                    <span class="resource-label">Web security learning</span>
+                </li>
+
+                <li>
+                    <a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener noreferrer">OWASP ASVS</a>
+                    <p>A framework of security requirements for verifying application security controls.</p>
+                    <span class="resource-label">Security verification</span>
+                </li>
+            </ul>
+        </div>
+    </details>
+
+    <!-- CLOUD -->
+
+    <div class="section-heading">
+        <div class="eyebrow">03 / Secure infrastructure</div>
+        <h2>Cloud, Data and Infrastructure Security</h2>
+        <p>
+            Explore security principles for cloud platforms, enterprise
+            infrastructure, identity management and data protection.
+        </p>
+    </div>
+
+    <details class="resource-card">
+        <summary>
+            <div class="summary-left">
+                <div class="resource-icon">☁</div>
+                <div class="summary-text">
+                    <h3>Cloud and Infrastructure Resources</h3>
+                    <small>Cloud Platforms • Identity • Data Protection</small>
+                </div>
+            </div>
+            <span class="arrow">⌄</span>
+        </summary>
+
+        <div class="resource-content">
+            <p>
+                Reference materials for understanding cloud security,
+                infrastructure configuration, identity protection and
+                operational security.
+            </p>
+
+            <ul class="resource-list">
+                <li>
+                    <a href="https://docs.aws.amazon.com/security/" target="_blank" rel="noopener noreferrer">AWS Security Documentation</a>
+                    <p>Official security guidance and documentation for AWS services.</p>
+                    <span class="resource-label">Cloud security</span>
+                </li>
+
+                <li>
+                    <a href="https://cloud.google.com/security" target="_blank" rel="noopener noreferrer">Google Cloud Security</a>
+                    <p>Explore cloud security capabilities, architecture and protection principles.</p>
+                    <span class="resource-label">Cloud infrastructure</span>
+                </li>
+
+                <li>
+                    <a href="https://learn.microsoft.com/en-us/security/" target="_blank" rel="noopener noreferrer">Microsoft Security Documentation</a>
+                    <p>Security resources covering Microsoft environments and enterprise services.</p>
+                    <span class="resource-label">Enterprise security</span>
+                </li>
+
+                <li>
+                    <a href="https://www.cisecurity.org/cis-benchmarks" target="_blank" rel="noopener noreferrer">CIS Benchmarks</a>
+                    <p>Configuration recommendations for improving the security of technology systems.</p>
+                    <span class="resource-label">System hardening</span>
+                </li>
+            </ul>
+        </div>
+    </details>
+
+    <!-- DEFENSIVE SECURITY -->
+
+    <div class="section-heading">
+        <div class="eyebrow">04 / Detect and respond</div>
+        <h2>Defensive Security and Threat Intelligence</h2>
+        <p>
+            Develop an understanding of threat monitoring, incident response,
+            security operations and structured threat analysis.
+        </p>
+    </div>
+
+    <details class="resource-card">
+        <summary>
+            <div class="summary-left">
+                <div class="resource-icon">◈</div>
+                <div class="summary-text">
+                    <h3>Blue Team and Incident Response</h3>
+                    <small>Threat Detection • Monitoring • Response</small>
+                </div>
+            </div>
+            <span class="arrow">⌄</span>
+        </summary>
+
+        <div class="resource-content">
+            <p>
+                Resources for security operations, understanding adversary
+                behavior, incident preparation and strengthening defensive
+                capabilities.
+            </p>
+
+            <ul class="resource-list">
+                <li>
+                    <a href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATT&CK</a>
+                    <p>A knowledge base of adversary tactics, techniques and behaviors.</p>
+                    <span class="resource-label">Threat intelligence</span>
+                </li>
+
+                <li>
+                    <a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer">NIST Cybersecurity Framework</a>
+                    <p>Guidance for managing and improving organizational cybersecurity risk.</p>
+                    <span class="resource-label">Risk management</span>
+                </li>
+
+                <li>
+                    <a href="https://www.cisa.gov/resources-tools" target="_blank" rel="noopener noreferrer">CISA Resources and Tools</a>
+                    <p>Cybersecurity guidance, advisories and resources for organizations and defenders.</p>
+                    <span class="resource-label">Defensive security</span>
+                </li>
+
+                <li>
+                    <a href="https://www.first.org/" target="_blank" rel="noopener noreferrer">FIRST</a>
+                    <p>Resources and collaboration for incident response and security teams worldwide.</p>
+                    <span class="resource-label">Incident response community</span>
+                </li>
+            </ul>
+        </div>
+    </details>
+
+    <!-- PRACTICAL LEARNING -->
+
+    <div class="section-heading">
+        <div class="eyebrow">05 / Practice and develop</div>
+        <h2>Practical Learning Environments</h2>
+        <p>
+            Structured environments for developing technical understanding
+            through guided exercises and authorized training activities.
+        </p>
+    </div>
+
+    <details class="resource-card">
+        <summary>
+            <div class="summary-left">
+                <div class="resource-icon">⌘</div>
+                <div class="summary-text">
+                    <h3>Cybersecurity Labs and Training Platforms</h3>
+                    <small>Hands-on Learning • Simulations • Skill Development</small>
+                </div>
+            </div>
+            <span class="arrow">⌄</span>
+        </summary>
+
+        <div class="resource-content">
+            <p>
+                These platforms provide structured learning environments.
+                Always practice within the platform's authorized labs and
+                follow its rules and acceptable-use policies.
+            </p>
+
+            <ul class="resource-list">
+                <li>
+                    <a href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer">TryHackMe</a>
+                    <p>Guided cybersecurity learning paths and practical training rooms.</p>
+                    <span class="resource-label">Guided learning</span>
+                </li>
+
+                <li>
+                    <a href="https://academy.hackthebox.com/" target="_blank" rel="noopener noreferrer">Hack The Box Academy</a>
+                    <p>Structured technical modules and learning paths.</p>
+                    <span class="resource-label">Technical training</span>
+                </li>
+
+                <li>
+                    <a href="https://overthewire.org/wargames/" target="_blank" rel="noopener noreferrer">OverTheWire</a>
+                    <p>Educational games for learning security concepts and command-line fundamentals.</p>
+                    <span class="resource-label">Foundational practice</span>
+                </li>
+
+                <li>
+                    <a href="https://www.netacad.com/" target="_blank" rel="noopener noreferrer">Cisco Networking Academy</a>
+                    <p>Learning opportunities in networking, cybersecurity and digital skills.</p>
+                    <span class="resource-label">Networking and security</span>
+                </li>
+            </ul>
+        </div>
+    </details>
+
+    <!-- AFRICA -->
+
+    <section class="africa-feature">
+        <div class="eyebrow">06 / Regional perspective</div>
+
+        <h2>Africa's Cybersecurity Ecosystem</h2>
+
+        <p>
+            Africa's digital transformation brings together cybersecurity
+            professionals, researchers, policymakers, technology companies
+            and academic institutions. Explore regional communities and
+            event platforms contributing to conversations about digital
+            trust, cyber resilience, capacity building and security
+            cooperation across the continent.
+        </p>
+
+        <div class="africa-grid">
+
+            <a class="africa-link" href="https://events.icca.africa/" target="_blank" rel="noopener noreferrer">
+                <strong>International Cybersecurity Community for Africa</strong>
+                <span>A pan-African community focused on collaboration, capacity building, research and cybersecurity events.</span>
+            </a>
+
+            <a class="africa-link" href="https://africacyberdefenseforum.com/" target="_blank" rel="noopener noreferrer">
+                <strong>Africa Cyber Defense Forum</strong>
+                <span>Regional platform covering cyber defense, policy, skills development and digital resilience.</span>
+            </a>
+
+            <a class="africa-link" href="https://nc4.go.ke/events" target="_blank" rel="noopener noreferrer">
+                <strong>Kenya NC4 Events</strong>
+                <span>Cybersecurity forums, workshops and professional engagements in the East African region.</span>
+            </a>
+
+            <a class="africa-link" href="https://cyberm8.org.za/" target="_blank" rel="noopener noreferrer">
+                <strong>CyberM8 Initiative</strong>
+                <span>Cybersecurity collaboration, awareness and industry engagement in Africa.</span>
+            </a>
+
+            <a class="africa-link" href="https://www.itu.int/" target="_blank" rel="noopener noreferrer">
+                <strong>International Telecommunication Union</strong>
+                <span>Global digital development, cybersecurity capacity building and policy resources.</span>
+            </a>
+
+            <a class="africa-link" href="https://www.africacert.org/" target="_blank" rel="noopener noreferrer">
+                <strong>AfricaCERT</strong>
+                <span>Explore African computer emergency response team collaboration and regional cyber coordination.</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- RESEARCH -->
+
+    <div class="section-heading">
+        <div class="eyebrow">07 / Research and reference</div>
+        <h2>Research, Standards and Publications</h2>
+        <p>
+            Explore technical standards, security research, industry
+            publications and documentation that support informed
+            cybersecurity practice.
+        </p>
+    </div>
+
+    <details class="resource-card">
+        <summary>
+            <div class="summary-left">
+                <div class="resource-icon">⌕</div>
+                <div class="summary-text">
+                    <h3>Research and Technical References</h3>
+                    <small>Standards • Publications • Documentation</small>
+                </div>
+            </div>
+            <span class="arrow">⌄</span>
+        </summary>
+
+        <div class="resource-content">
+            <p>
+                A selection of resources for deeper study, technical
+                reference and understanding cybersecurity developments.
+            </p>
+
+            <ul class="resource-list">
+                <li>
+                    <a href="https://www.sans.org/white-papers/" target="_blank" rel="noopener noreferrer">SANS White Papers</a>
+                    <p>Technical publications and research across information security disciplines.</p>
+                    <span class="resource-label">Security research</span>
+                </li>
+
+                <li>
+                    <a href="https://www.schneier.com/" target="_blank" rel="noopener noreferrer">Schneier on Security</a>
+                    <p>Commentary and analysis on security, privacy and technology.</p>
+                    <span class="resource-label">Security analysis</span>
+                </li>
+
+                <li>
+                    <a href="https://www.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP</a>
+                    <p>Open resources, projects and documentation for application security.</p>
+                    <span class="resource-label">Open security knowledge</span>
+                </li>
+
+                <li>
+                    <a href="https://www.first.org/resources/" target="_blank" rel="noopener noreferrer">FIRST Resources</a>
+                    <p>Resources supporting incident response and security team operations.</p>
+                    <span class="resource-label">Professional reference</span>
+                </li>
+            </ul>
+        </div>
+    </details>
+
+    <!-- EVENTS -->
+
+    <div class="section-heading">
+        <div class="eyebrow">08 / Connect and participate</div>
+        <h2>Cybersecurity Events and Conferences</h2>
+        <p>
+            Follow official event platforms for conferences, workshops,
+            community meetings, training opportunities and calls for
+            participation.
+        </p>
+    </div>
+
+    <details class="resource-card">
+        <summary>
+            <div class="summary-left">
+                <div class="resource-icon">◎</div>
+                <div class="summary-text">
+                    <h3>Global and Regional Event Calendars</h3>
+                    <small>Conferences • Workshops • Community Events</small>
+                </div>
+            </div>
+            <span class="arrow">⌄</span>
+        </summary>
+
+        <div class="resource-content">
+            <p>
+                Event schedules change throughout the year. Use the
+                official websites below to confirm dates, locations,
+                registration requirements and participation details.
+            </p>
+
+            <ul class="resource-list">
+                <li>
+                    <a href="https://www.blackhat.com/" target="_blank" rel="noopener noreferrer">Black Hat</a>
+                    <p>International cybersecurity conferences and technical training events.</p>
+                    <span class="resource-label">Global events</span>
+                </li>
+
+                <li>
+                    <a href="https://www.rsaconference.com/" target="_blank" rel="noopener noreferrer">RSA Conference</a>
+                    <p>Cybersecurity industry discussions, research and professional sessions.</p>
+                    <span class="resource-label">Global events</span>
+                </li>
+
+                <li>
+                    <a href="https://defcon.org/" target="_blank" rel="noopener noreferrer">DEF CON</a>
+                    <p>Security community gatherings, technical talks and educational activities.</p>
+                    <span class="resource-label">Security community</span>
+                </li>
+
+                <li>
+                    <a href="https://events.icca.africa/" target="_blank" rel="noopener noreferrer">African Cybersecurity Events</a>
+                    <p>Explore events and community initiatives across the African cybersecurity ecosystem.</p>
+                    <span class="resource-label">Africa</span>
+                </li>
+            </ul>
+        </div>
+    </details>
+
+    <!-- RESPONSIBLE USE -->
+
+    <section class="guidance">
+        <h2>Responsible Learning Matters</h2>
+
+        <p>
+            Cybersecurity knowledge should be applied ethically and
+            responsibly. Practice technical skills only in environments
+            you own or have explicit permission to use. Respect privacy,
+            applicable laws, platform rules and responsible disclosure
+            practices. The resources listed here are provided for
+            educational and professional development purposes.
+        </p>
+    </section>
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Moru William. All Rights Reserved.</p>
+    <p style="margin-top:5px;">Knowledge • Responsibility • A Safer Digital Future</p>
+</footer>
+
+<script>
+    // Resource search
+    const searchInput = document.getElementById('resourceSearch');
+    const resourceCards = document.querySelectorAll('.resource-card');
+    const africaFeature = document.querySelector('.africa-feature');
+    const noResults = document.getElementById('noResults');
+    const sectionHeadings = document.querySelectorAll('.section-heading');
+
+    searchInput.addEventListener('input', function () {
+        const query = this.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        resourceCards.forEach(card => {
+            const matches = card.textContent.toLowerCase().includes(query);
+
+            card.style.display = matches ? '' : 'none';
+
+            if (matches) {
+                visibleCount++;
+            }
+        });
+
+        const africaMatches = africaFeature.textContent.toLowerCase().includes(query);
+
+        africaFeature.style.display =
+            (!query || africaMatches) ? '' : 'none';
+
+        if (africaMatches && query) {
+            visibleCount++;
+        }
+
+        noResults.style.display =
+            (query && visibleCount === 0) ? 'block' : 'none';
+
+        // Hide section headings when their following content is hidden
+        sectionHeadings.forEach(heading => {
+            let next = heading.nextElementSibling;
+
+            while (next && !next.classList.contains('section-heading')) {
+                if (
+                    next.classList.contains('resource-card') ||
+                    next.classList.contains('africa-feature')
+                ) {
+                    heading.style.display =
+                        next.style.display === 'none' ? 'none' : '';
+                    break;
                 }
-            });
-        }, {
-            threshold: 0.1
-        });
 
-        document.querySelectorAll('details').forEach((detail, i) => {
-            detail.style.animationDelay = `${0.2 + i * 0.1}s`;
-            observer.observe(detail);
+                next = next.nextElementSibling;
+            }
         });
-    </script>
+    });
+</script>
+
 </body>
 </html>

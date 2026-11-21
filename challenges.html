@@ -3,308 +3,1201 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Challenges</title>
-    
-    <!-- External CSS file -->
-    <link rel="stylesheet" href="css/styles.css">
 
-    <!-- Google Fonts for custom fonts (e.g., Roboto) -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <title>Cybersecurity Challenges | Moru William</title>
+
+    <meta name="description" content="Exploring cybersecurity challenges affecting Africa's digital ecosystem, including mobile money, cloud security, data protection, skills development and responsible disclosure.">
+    <meta name="author" content="Moru William">
+    <meta name="theme-color" content="#0a0f12">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <style>
-        /* Global styles */
-        body {
-            font-family: 'Roboto', Arial, sans-serif;
+        :root {
+            --bg: #0a0f12;
+            --surface: #141c20;
+            --surface-2: #1c282d;
+            --accent: #00e676;
+            --text: #e0e7e9;
+            --muted: #a5b2b8;
+            --border: #29373c;
+            --max-width: 1180px;
+        }
+
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            position: relative;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background:
+                radial-gradient(circle at 15% 5%, rgba(0, 230, 118, 0.06), transparent 30%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.75;
             min-height: 100vh;
-            background-color: #121212;
-            color: #e0e0e0;
-            opacity: 0;
-            animation: fadeIn 2s forwards;  /* Fade-in effect */
         }
-    
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.25s ease;
+        }
+
+        a:hover {
+            color: #8affbd;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* Navigation */
+
         header {
-            background-color: #333;
-            color: white;
-            padding: 20px;
-            text-align: center;
-            animation: slideInTop 1s ease-out;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 15, 18, 0.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
         }
-    
-        main {
-            padding: 20px;
-            margin-bottom: 50px;
-            animation: slideInMain 1.5s ease-out;
+
+        .nav-container {
+            max-width: var(--max-width);
+            margin: auto;
+            padding: 17px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
         }
-    
-        section {
+
+        .logo {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: -2px;
+        }
+
+        .logo span {
+            color: var(--text);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--muted);
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--accent);
+        }
+
+        /* Main layout */
+
+        .container {
+            max-width: var(--max-width);
+            margin: auto;
+            padding: 55px 24px 80px;
+        }
+
+        /* Hero */
+
+        .hero {
+            padding: 55px 45px;
+            margin-bottom: 35px;
+            background:
+                linear-gradient(120deg, rgba(0, 230, 118, 0.09), transparent 65%),
+                var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            right: -80px;
+            top: -90px;
+            border: 1px solid rgba(0, 230, 118, 0.15);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 30px rgba(0, 230, 118, 0.025),
+                0 0 0 60px rgba(0, 230, 118, 0.02);
+            pointer-events: none;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 17px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.3rem, 5vw, 3.7rem);
+            line-height: 1.2;
+            max-width: 780px;
             margin-bottom: 20px;
         }
-    
-        .image-container {
-            text-align: center;
-            margin: 20px 0;
-            width: 100%;
-            animation: fadeIn 2s forwards;
+
+        .hero h1 span {
+            color: var(--accent);
         }
-    
-        .responsive-img {
-            max-width: 100%;
-            height: auto;
+
+        .hero p {
+            color: var(--muted);
+            max-width: 760px;
+            font-size: 1.04rem;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 8px 15px;
+            border: 1px solid rgba(0, 230, 118, 0.35);
+            border-radius: 30px;
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        /* Content grid */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 310px;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .main-content {
+            min-width: 0;
+        }
+
+        .section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            line-height: 1.35;
+            margin-bottom: 17px;
+        }
+
+        .section h2::after {
+            content: "";
             display: block;
-            margin: 0 auto;
-            opacity: 0;
-            animation: imageFadeIn 2s forwards;
+            width: 45px;
+            height: 3px;
+            background: var(--accent);
+            margin-top: 12px;
+            border-radius: 5px;
         }
-    
-        /* Side content styling */
-        aside {
-            position: fixed;
-            background-color: rgba(0, 0, 0, 0.7);
-            color: white;
-            padding: 15px;
-            border-radius: 8px;
-            text-align: left;
-            width: 250px;
-            margin: 10px;
-            opacity: 0;
-            animation: slideInAside 1.5s ease-out forwards;
+
+        .section h3 {
+            font-size: 1.12rem;
+            margin: 22px 0 9px;
+            color: var(--text);
         }
-    
-        /* Right-side adverts */
-        .side-advert {
-            top: 10%;
-            right: 10px;
-            animation-delay: 0.5s; /* Add delay for better sequencing */
+
+        .section p {
+            color: var(--muted);
+            margin-bottom: 15px;
         }
-    
-        .resources {
-            top: 30%;
-            right: 10px;
-            animation-delay: 1s;
+
+        .section p:last-child {
+            margin-bottom: 0;
         }
-    
-        .latest-news {
-            top: 50%;
-            right: 10px;
-            animation-delay: 1.5s;
+
+        /* Challenge cards */
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 22px;
         }
-    
-        /* Left-side adverts */
-        .testimonials {
-            bottom: 10%;
-            left: 10px;
-            animation-delay: 2s;
+
+        .challenge-card {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
         }
-    
-        .social-media {
-            bottom: 10%;
-            left: 10px;
-            background-color: rgba(0, 0, 0, 0.7);
-            padding: 10px;
-            border-radius: 8px;
+
+        .challenge-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 230, 118, 0.55);
+        }
+
+        .card-number {
+            font-family: 'Roboto Mono', monospace;
+            color: var(--accent);
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .challenge-card h3 {
+            margin: 0 0 10px;
+            font-size: 1.05rem;
+        }
+
+        .challenge-card p {
+            font-size: 0.91rem;
+            margin: 0;
+        }
+
+        /* Image */
+
+        .image-container {
+            margin: 24px 0;
+            overflow: hidden;
+            border-radius: 13px;
+            border: 1px solid var(--border);
+        }
+
+        .image-container img {
+            width: 100%;
+            max-height: 390px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.025);
+        }
+
+        .image-caption {
+            padding: 12px 15px;
+            background: var(--surface-2);
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        /* Highlight box */
+
+        .highlight {
+            background: rgba(0, 230, 118, 0.055);
+            border-left: 3px solid var(--accent);
+            padding: 20px 22px;
+            border-radius: 0 10px 10px 0;
+            margin: 22px 0;
+        }
+
+        .highlight p {
+            color: var(--text);
+            margin: 0;
+        }
+
+        /* List */
+
+        .challenge-list {
+            list-style: none;
+            margin: 18px 0;
+        }
+
+        .challenge-list li {
+            position: relative;
+            padding: 10px 10px 10px 28px;
+            color: var(--muted);
+            border-bottom: 1px solid rgba(41, 55, 60, 0.65);
+        }
+
+        .challenge-list li:last-child {
+            border-bottom: none;
+        }
+
+        .challenge-list li::before {
+            content: "›";
+            position: absolute;
+            left: 5px;
+            color: var(--accent);
+            font-size: 1.3rem;
+            top: 5px;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            position: sticky;
+            top: 95px;
+        }
+
+        .sidebar-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 23px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+        }
+
+        .sidebar-card p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .sidebar-links {
+            list-style: none;
+        }
+
+        .sidebar-links li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.88rem;
+        }
+
+        .sidebar-links li:last-child {
+            border-bottom: none;
+        }
+
+        .sidebar-links a {
+            color: var(--muted);
+        }
+
+        .sidebar-links a:hover {
+            color: var(--accent);
+        }
+
+        .focus-tag {
+            display: inline-block;
+            padding: 6px 10px;
+            margin: 4px 3px 4px 0;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            color: var(--muted);
+            font-size: 0.75rem;
+        }
+
+        .profile-link {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Closing section */
+
+        .closing {
+            background:
+                linear-gradient(120deg, rgba(0, 230, 118, 0.09), transparent),
+                var(--surface);
+            border: 1px solid rgba(0, 230, 118, 0.25);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 25px;
+        }
+
+        .closing h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .closing p {
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .closing-link {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 6px;
+            background: var(--accent);
+            color: #07120c;
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+
+        .closing-link:hover {
+            background: #8affbd;
+            color: #07120c;
+        }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 28px 20px;
             text-align: center;
-            animation-delay: 2.5s;
+            color: var(--muted);
+            font-size: 0.82rem;
         }
-    
-        .social-media a {
-            color: white;
-            text-decoration: none;
-            margin: 5px;
-            font-size: 16px;
+
+        footer span {
+            color: var(--accent);
         }
-    
-        /* Media Queries for Mobile */
-        @media screen and (max-width: 768px) {
-            main {
-                padding: 20px;
-                margin-bottom: 20px;
+
+        /* Responsive */
+
+        @media (max-width: 900px) {
+            .content-grid {
+                grid-template-columns: 1fr;
             }
-    
-            /* Adjust side content for mobile */
-            aside {
-                position: relative;
-                width: 100%;
-                margin: 20px 0;
+
+            .sidebar {
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 15px;
             }
-    
-            .side-advert, .resources, .latest-news, .testimonials {
-                position: relative;
-                margin: 10px 0;
-                width: 100%;
-                top: auto;
-                right: auto;
-                bottom: auto;
-            }
-    
-            .social-media {
-                position: relative;
-                width: 100%;
-                margin-top: 20px;
-            }
-    
-            .side-advert, .resources, .latest-news, .testimonials, .social-media {
-                margin: 10px 0;
-            }
-    
-            .image-container {
-                margin: 10px 0;
+
+            .sidebar-card {
+                margin-bottom: 0;
             }
         }
-    
-        /* Animations */
-        @keyframes fadeIn {
-            0% {
-                opacity: 0;
+
+        @media (max-width: 650px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 12px;
             }
-            100% {
-                opacity: 1;
+
+            nav {
+                justify-content: center;
+                gap: 14px;
             }
-        }
-    
-        @keyframes slideInTop {
-            0% {
-                transform: translateY(-100%);
+
+            nav a {
+                font-size: 0.78rem;
             }
-            100% {
-                transform: translateY(0);
+
+            .container {
+                padding: 30px 15px 55px;
             }
-        }
-    
-        @keyframes slideInMain {
-            0% {
-                transform: translateX(-100%);
+
+            .hero {
+                padding: 35px 23px;
             }
-            100% {
-                transform: translateX(0);
+
+            .section {
+                padding: 22px;
             }
-        }
-    
-        @keyframes slideInAside {
-            0% {
-                transform: translateX(100%);
-                opacity: 0;  /* Ensure opacity starts at 0 */
+
+            .challenge-grid,
+            .sidebar {
+                grid-template-columns: 1fr;
             }
-            100% {
-                transform: translateX(0);
-                opacity: 1;  /* Ensure opacity reaches 1 */
+
+            .hero h1 {
+                font-size: 2.35rem;
             }
         }
-    
-        @keyframes imageFadeIn {
-            0% {
-                opacity: 0;
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
             }
-            100% {
-                opacity: 1;
-            }
         }
-    
-        /* Hover Effects */
-        a:hover {
-            text-decoration: underline;
-            color: #ff6347;
-        }
-    
-        .responsive-img:hover {
-            transform: scale(1.05);
-            transition: transform 0.3s ease-in-out;
-        }
-    
     </style>
-    
 </head>
+
 <body>
+
+    <!-- Navigation -->
     <header>
-        <h1>Challenges in Cybersecurity</h1>
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">MORU<span>.</span></a>
+
+            <nav aria-label="Main navigation">
+                <a href="index.html">Community</a>
+                <a href="about.html">About</a>
+                <a href="resources.html">Resources</a>
+ 
+
+            </nav>
+
+        </div>
     </header>
 
-    <main>
-        <section>
-            <h2>The African Cybersecurity Landscape</h2>
+
+    <main class="container">
+
+        <!-- Hero -->
+        <section class="hero">
+
+            <div class="eyebrow">Cybersecurity / Africa / Digital Resilience</div>
+
+            <h1>
+                Understanding the <span>Challenges</span>
+                Shaping Cybersecurity in Africa
+            </h1>
+
             <p>
-                In Africa, the journey toward robust cybersecurity is filled with challenges, including:
+                Africa's digital transformation is creating opportunities across
+                financial services, telecommunications, education, healthcare and
+                public administration. But as digital dependence grows, so does
+                the responsibility to protect the systems, information and people
+                that depend on these technologies.
             </p>
-            <ul>
-                <li>Limited access to cutting-edge tools and resources.</li>
-                <li>Insufficient cybersecurity training and awareness.</li>
-                <li>High reliance on open-source tools, which may require extensive customization.</li>
-            </ul>
-            <p>
-                Despite these obstacles, we continue to innovate, learn, and build secure systems that 
-                rival global standards.
-            </p>
-            <div class="image-container">
-                <img src="images/systems.jpg" alt="Cybersecurity Tools Types" class="responsive-img">
+
+            <div class="hero-tag">
+                A closer look at the issues, gaps and opportunities
             </div>
 
-            <!-- Positive reinforcement -->
-            <p>
-                As we face these challenges, the cybersecurity community in Africa continues to make remarkable strides, 
-                building a safer and more resilient digital future for all.
-            </p>
-            <p>
-                Through collaboration, innovation, and a strong commitment to cybersecurity education, professionals across the continent 
-                are closing the gap and developing world-class security solutions. With increased awareness and access to open-source tools, 
-                Africa is fostering a new generation of cybersecurity experts who are shaping the future of digital security on a global scale.
-            </p>
-            <p>
-                Together, we are proving that resourcefulness, determination, and knowledge can overcome any barrier, ensuring a secure 
-                and thriving digital ecosystem for businesses, individuals, and governments alike.
-            </p>
         </section>
 
-        <section>
-            <p><a href="index.html">&larr; Go Back to Home</a></p>
-        </section>
+
+        <div class="content-grid">
+
+            <!-- Main content -->
+            <div class="main-content">
+
+                <!-- Introduction -->
+                <section class="section">
+
+                    <div class="eyebrow">01 / The Bigger Picture</div>
+
+                    <h2>The African Cybersecurity Landscape</h2>
+
+                    <p>
+                        Cybersecurity is no longer simply a technical concern.
+                        It is closely connected to economic development, public
+                        trust, national resilience and the ability of organisations
+                        to deliver reliable digital services.
+                    </p>
+
+                    <p>
+                        Across Africa, the rapid adoption of mobile money,
+                        internet banking, cloud services, digital identity
+                        platforms and online public services has expanded the
+                        digital landscape. These developments also introduce
+                        security, privacy and operational challenges that require
+                        sustained attention.
+                    </p>
+
+                    <div class="image-container">
+                        <img
+                            src="images/systems.jpg"
+                            alt="Digital systems and technology infrastructure"
+                            loading="lazy"
+                        >
+                        <div class="image-caption">
+                            Building secure and resilient digital infrastructure
+                            is an important part of Africa's digital development.
+                        </div>
+                    </div>
+
+                    <p>
+                        These challenges should not be viewed as limitations
+                        unique to Africa. They are part of a wider global
+                        cybersecurity landscape, but their impact can be shaped
+                        by local infrastructure, institutional capacity,
+                        investment priorities and access to expertise.
+                    </p>
+
+                </section>
+
+
+                <!-- Challenge areas -->
+                <section class="section">
+
+                    <div class="eyebrow">02 / Key Areas of Concern</div>
+
+                    <h2>Major Cybersecurity Challenges</h2>
+
+                    <p>
+                        Several interconnected issues influence how effectively
+                        organisations and communities across the continent
+                        identify, manage and respond to cybersecurity risks.
+                    </p>
+
+                    <div class="challenge-grid">
+
+                        <article class="challenge-card">
+                            <span class="card-number">CHALLENGE 01</span>
+
+                            <h3>Limited Cybersecurity Capacity</h3>
+
+                            <p>
+                                Many organisations face difficulties recruiting
+                                and retaining experienced cybersecurity
+                                professionals. Expanding practical training,
+                                mentorship and professional development remains
+                                important for building sustainable local capacity.
+                            </p>
+                        </article>
+
+
+                        <article class="challenge-card">
+                            <span class="card-number">CHALLENGE 02</span>
+
+                            <h3>Mobile Money and Fintech Security</h3>
+
+                            <p>
+                                Mobile financial services are essential to
+                                everyday transactions across many African
+                                economies. Protecting accounts, transaction
+                                processes, customer information and supporting
+                                infrastructure is critical to maintaining trust.
+                            </p>
+                        </article>
+
+
+                        <article class="challenge-card">
+                            <span class="card-number">CHALLENGE 03</span>
+
+                            <h3>Data Protection and Privacy</h3>
+
+                            <p>
+                                As organisations collect and process more
+                                personal information, effective data governance,
+                                access controls, secure storage and privacy
+                                practices become increasingly important.
+                            </p>
+                        </article>
+
+
+                        <article class="challenge-card">
+                            <span class="card-number">CHALLENGE 04</span>
+
+                            <h3>Cloud and Infrastructure Security</h3>
+
+                            <p>
+                                The adoption of cloud platforms and interconnected
+                                digital services creates new responsibilities
+                                around configuration, identity management,
+                                monitoring, resilience and shared security controls.
+                            </p>
+                        </article>
+
+
+                        <article class="challenge-card">
+                            <span class="card-number">CHALLENGE 05</span>
+
+                            <h3>Security Awareness</h3>
+
+                            <p>
+                                Technical controls alone cannot address every
+                                security risk. Users, employees and decision-makers
+                                need practical knowledge to recognise threats
+                                and make informed security decisions.
+                            </p>
+                        </article>
+
+
+                        <article class="challenge-card">
+                            <span class="card-number">CHALLENGE 06</span>
+
+                            <h3>Incident Response and Coordination</h3>
+
+                            <p>
+                                Organisations need clear processes for reporting,
+                                investigating and responding to security incidents.
+                                Effective coordination and information sharing
+                                can strengthen the wider digital ecosystem.
+                            </p>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Uganda context -->
+                <section class="section">
+
+                    <div class="eyebrow">03 / Local Perspective</div>
+
+                    <h2>Uganda's Growing Digital Security Needs</h2>
+
+                    <p>
+                        Uganda's expanding digital economy presents important
+                        opportunities for innovation, financial inclusion and
+                        improved access to services. Mobile money, digital
+                        financial platforms, telecommunications and online
+                        government services are increasingly part of everyday life.
+                    </p>
+
+                    <p>
+                        This growth makes the protection of digital infrastructure
+                        particularly important. Security weaknesses can affect
+                        customer confidence, service availability, organisational
+                        operations and the protection of sensitive information.
+                    </p>
+
+                    <h3>Areas that deserve greater attention</h3>
+
+                    <ul class="challenge-list">
+                        <li>
+                            Strengthening security controls across mobile money
+                            and digital financial services.
+                        </li>
+
+                        <li>
+                            Improving vulnerability management and responsible
+                            disclosure practices.
+                        </li>
+
+                        <li>
+                            Promoting stronger application security throughout
+                            software development and deployment.
+                        </li>
+
+                        <li>
+                            Improving security monitoring, incident reporting
+                            and organisational response capabilities.
+                        </li>
+
+                        <li>
+                            Expanding cybersecurity education beyond major
+                            urban centres.
+                        </li>
+
+                        <li>
+                            Encouraging collaboration between technology
+                            professionals, institutions and security communities.
+                        </li>
+                    </ul>
+
+                    <div class="highlight">
+                        <p>
+                            A resilient digital economy requires more than
+                            technology adoption. It requires the people,
+                            processes and security practices necessary to
+                            protect the systems that support it.
+                        </p>
+                    </div>
+
+                </section>
+
+
+                <!-- Responsible disclosure -->
+                <section class="section">
+
+                    <div class="eyebrow">04 / A Collaborative Approach</div>
+
+                    <h2>The Need for Responsible Vulnerability Disclosure</h2>
+
+                    <p>
+                        Security weaknesses can remain unresolved when
+                        organisations lack clear channels for receiving,
+                        assessing and addressing vulnerability reports.
+                        Responsible vulnerability disclosure provides a
+                        structured way for security researchers and
+                        organisations to communicate about potential risks.
+                    </p>
+
+                    <p>
+                        A coordinated approach can help organisations understand
+                        reported weaknesses, validate findings, prioritise
+                        remediation and communicate appropriately with affected
+                        stakeholders.
+                    </p>
+
+                    <h3>What a stronger disclosure culture can support</h3>
+
+                    <ul class="challenge-list">
+                        <li>
+                            Clear communication channels between researchers
+                            and organisations.
+                        </li>
+
+                        <li>
+                            Responsible handling of vulnerability reports
+                            and supporting evidence.
+                        </li>
+
+                        <li>
+                            Timely assessment and remediation of confirmed
+                            security issues.
+                        </li>
+
+                        <li>
+                            Greater trust between the cybersecurity community
+                            and the organisations it seeks to help.
+                        </li>
+
+                        <li>
+                            A stronger culture of proactive security improvement.
+                        </li>
+                    </ul>
+
+                    <p>
+                        Building this culture requires awareness, trust,
+                        appropriate policies and cooperation. Security
+                        research should always respect authorisation, privacy
+                        and applicable laws.
+                    </p>
+
+                </section>
+
+
+                <!-- Skills development -->
+                <section class="section">
+
+                    <div class="eyebrow">05 / Building Local Expertise</div>
+
+                    <h2>Bridging the Cybersecurity Skills Gap</h2>
+
+                    <p>
+                        Developing cybersecurity expertise requires more
+                        than theoretical knowledge. Students and aspiring
+                        professionals benefit from opportunities to work
+                        with practical scenarios, understand real-world
+                        security problems and learn from experienced practitioners.
+                    </p>
+
+                    <p>
+                        Access to structured learning, mentorship, research
+                        opportunities and affordable practical environments
+                        can help more people enter the field.
+                    </p>
+
+                    <h3>Areas where investment can make a difference</h3>
+
+                    <ul class="challenge-list">
+                        <li>Practical cybersecurity education and technical mentorship.</li>
+                        <li>University-industry collaboration and applied research.</li>
+                        <li>Accessible cybersecurity learning resources and laboratories.</li>
+                        <li>Community-led knowledge sharing and professional networks.</li>
+                        <li>Greater participation from underserved and rural communities.</li>
+                    </ul>
+
+                    <p>
+                        Expanding access to cybersecurity knowledge is not
+                        only about preparing future professionals. It is
+                        also about enabling individuals, businesses and
+                        institutions to participate more safely in the
+                        digital economy.
+                    </p>
+
+                </section>
+
+
+                <!-- Opportunities -->
+                <section class="section">
+
+                    <div class="eyebrow">06 / Looking Forward</div>
+
+                    <h2>Turning Challenges into Opportunities</h2>
+
+                    <p>
+                        The challenges facing Africa's cybersecurity
+                        ecosystem also present opportunities for innovation,
+                        research and collaboration. Local professionals
+                        understand the technologies, operating environments
+                        and practical needs of the communities they serve.
+                    </p>
+
+                    <p>
+                        Developing solutions that respond to these realities
+                        can strengthen digital trust while contributing
+                        knowledge and experience to the wider global
+                        cybersecurity community.
+                    </p>
+
+                    <div class="challenge-grid">
+
+                        <article class="challenge-card">
+                            <span class="card-number">OPPORTUNITY 01</span>
+                            <h3>Local Research</h3>
+                            <p>
+                                Encourage research addressing security
+                                challenges in African financial, cloud
+                                and telecommunications environments.
+                            </p>
+                        </article>
+
+                        <article class="challenge-card">
+                            <span class="card-number">OPPORTUNITY 02</span>
+                            <h3>Open Collaboration</h3>
+                            <p>
+                                Support knowledge exchange between
+                                universities, organisations, researchers
+                                and cybersecurity communities.
+                            </p>
+                        </article>
+
+                        <article class="challenge-card">
+                            <span class="card-number">OPPORTUNITY 03</span>
+                            <h3>Security Innovation</h3>
+                            <p>
+                                Develop practical and accessible approaches
+                                to protecting digital services and
+                                strengthening organisational resilience.
+                            </p>
+                        </article>
+
+                        <article class="challenge-card">
+                            <span class="card-number">OPPORTUNITY 04</span>
+                            <h3>Inclusive Education</h3>
+                            <p>
+                                Make cybersecurity knowledge and
+                                professional development more accessible
+                                to people across different communities.
+                            </p>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Personal perspective -->
+                <section class="section">
+
+                    <div class="eyebrow">07 / Personal Perspective</div>
+
+                    <h2>Why These Challenges Matter</h2>
+
+                    <p>
+                        My interest in cybersecurity is closely connected
+                        to the realities of Africa's growing digital
+                        ecosystem. Working across IT systems, application
+                        security and technology environments has reinforced
+                        the importance of understanding security beyond
+                        individual technical issues.
+                    </p>
+
+                    <p>
+                        I am particularly interested in the security of
+                        mobile financial services, cloud environments
+                        and digital infrastructure, as well as the
+                        development of stronger cybersecurity capacity
+                        across underserved communities.
+                    </p>
+
+                    <p>
+                        I believe that meaningful progress will come
+                        through practical research, responsible security
+                        practices, accessible education and stronger
+                        collaboration. Africa's cybersecurity future
+                        should not simply depend on adopting global
+                        solutions; it should also involve developing
+                        local expertise and contributing solutions
+                        shaped by African realities.
+                    </p>
+
+                </section>
+
+
+                <!-- Closing -->
+                <section class="closing">
+
+                    <div class="eyebrow">Continue Exploring</div>
+
+                    <h2>A More Secure Digital Future Starts with Knowledge</h2>
+
+                    <p>
+                        Understanding cybersecurity challenges is an
+                        important first step. Explore the resources,
+                        research and community initiatives on this
+                        platform to continue learning and contributing
+                        to a more resilient digital ecosystem.
+                    </p>
+
+                    <a href="resources.html" class="closing-link">
+                        Explore Cybersecurity Resources →
+                    </a>
+
+                </section>
+
+            </div>
+
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+
+                <div class="sidebar-card">
+
+                    <h3>Areas of Focus</h3>
+
+                    <p>
+                        Key themes explored throughout this platform.
+                    </p>
+
+                    <span class="focus-tag">Application Security</span>
+                    <span class="focus-tag">Mobile Money</span>
+                    <span class="focus-tag">Cloud Security</span>
+                    <span class="focus-tag">IT Risk</span>
+                    <span class="focus-tag">Data Protection</span>
+                    <span class="focus-tag">OSINT</span>
+                    <span class="focus-tag">Digital Resilience</span>
+
+                </div>
+
+
+                <div class="sidebar-card">
+
+                    <h3>Explore More</h3>
+
+                    <ul class="sidebar-links">
+                        <li>
+                            <a href="about.html">About Me</a>
+                        </li>
+
+                        <li>
+                            <a href="resources.html">Cybersecurity Resources</a>
+                        </li>
+
+                        <li>
+                            <a href="community.html">Cybersecurity Community</a>
+                        </li>
+
+                        <li>
+                            <a href="vision.html">Vision and Future Goals</a>
+                        </li>
+
+                        <li>
+                            <a href="https://moru777.github.io/moru/research/" target="_blank" rel="noopener noreferrer">
+                                Research Portfolio ↗
+                            </a>
+                        </li>
+                    </ul>
+
+                </div>
+
+
+                <div class="sidebar-card">
+
+                    <h3>Useful Organisations</h3>
+
+                    <p>
+                        Explore established organisations and initiatives
+                        working in cybersecurity, standards and digital
+                        security awareness.
+                    </p>
+
+                    <ul class="sidebar-links">
+
+                        <li>
+                            <a href="https://www.owasp.org/" target="_blank" rel="noopener noreferrer">
+                                OWASP Foundation ↗
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://www.first.org/" target="_blank" rel="noopener noreferrer">
+                                FIRST ↗
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://www.enisa.europa.eu/" target="_blank" rel="noopener noreferrer">
+                                ENISA ↗
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://www.cisa.gov/" target="_blank" rel="noopener noreferrer">
+                                CISA ↗
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://www.itu.int/" target="_blank" rel="noopener noreferrer">
+                                ITU ↗
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="sidebar-card">
+
+                    <h3>Connect</h3>
+
+                    <p>
+                        Follow my work, research and contributions
+                        to the cybersecurity community.
+                    </p>
+
+                    <ul class="sidebar-links">
+
+                        <li>
+                            <a href="https://github.com/moru777" target="_blank" rel="noopener noreferrer">
+                                GitHub ↗
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://www.linkedin.com/in/moru-william" target="_blank" rel="noopener noreferrer">
+                                LinkedIn ↗
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://twitter.com/moru_Botmaster" target="_blank" rel="noopener noreferrer">
+                                X / Twitter ↗
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="mailto:moruwilliam7@gmail.com">
+                                Email Me ↗
+                            </a>
+                        </li>
+
+                    </ul>
+
+                    <a class="profile-link" href="about.html">
+                        More About Me →
+                    </a>
+
+                </div>
+
+            </aside>
+
+        </div>
+
     </main>
 
+
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2025 Moru William. All Rights Reserved.</p>
+        <p>
+            © 2026 Moru William. All Rights Reserved.
+            <span> | Cybersecurity, Research & Digital Resilience</span>
+        </p>
     </footer>
 
-    <!-- Side content -->
-    <!-- Right-side adverts -->
-    <aside class="side-advert">
-        <h3>Sponsored by Moru William</h3>
-        <img src="africa.jpg" alt="Cybersecurity Ad" />
-        <p>Learn more about the latest cybersecurity trends and tools.</p>
-    </aside>
-
-    <aside class="resources">
-        <h3>Resources for Cybersecurity Enthusiasts</h3>
-        <ul>
-            <li><a href="https://www.cybrary.it/">Cybrary - Free Cybersecurity Courses</a></li>
-            <li><a href="https://www.sans.org/cyber-security-courses/">SANS Cybersecurity Training</a></li>
-            <li><a href="https://www.linkedin.com/groups/2055227/">Cybersecurity LinkedIn Group</a></li>
-        </ul>
-    </aside>
-
-    <aside class="latest-news">
-        <h3>Latest in Cybersecurity</h3>
-        <p><strong>Cybersecurity Conference 2025</strong> - Join experts from across the world in Nairobi for the upcoming cybersecurity conference.</p>
-        <p><strong>New Research on African Cybersecurity Trends</strong> - Read the latest report on emerging cybersecurity threats in Africa.</p>
-    </aside>
-
-    <!-- Left-side adverts -->
-    <aside class="testimonials">
-        <h3>What Cybersecurity Experts Are Saying</h3>
-        <blockquote>
-            "The future of cybersecurity in Africa is bright. With passion and innovation, we can create secure systems and tackle global challenges."
-            <footer>- John Doe, Cybersecurity Specialist</footer>
-        </blockquote>
-    </aside>
-
-    <!-- Social Media Section -->
-    <div class="social-media">
-        <h3>Connect with Me</h3>
-        <p>Website🌐 <a href="https://moru777.github.io/moru/" target="_blank">moru777.github.io/moru/</a></p>
-        <p>Email ✉️ <a href="mailto:moruwilliam7@gmail.com">moruwilliam7@gmail.com</a></p>
-        <p>LinkedIn 🔗 <a href="https://www.linkedin.com/in/moru-william" target="_blank">LinkedIn</a></p>
-        <p>GitHub 🐙 <a href="https://github.com/moru777" target="_blank">GitHub</a></p>
-        <p>X (Twitter) 🐦 <a href="https://twitter.com/moru_Botmaster" target="_blank">@moru_Botmaster</a></p>
-    </div>
 </body>
 </html>

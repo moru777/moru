@@ -3,207 +3,560 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us</title>
+  <title>Cybersecurity Community | Moru</title>
   <link rel="stylesheet" href="css/styles.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@500&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
+    :root {
+      --bg: #0a0f12;
+      --surface: #141c20;
+      --surface-2: #1c282d;
+      --accent: #00e676;
+      --text: #e0e7e9;
+      --muted: #a5b2b8;
+      --border: #29373c;
+      --shadow: 0 18px 45px rgba(0, 0, 0, .28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 5%, rgba(0, 230, 118, .07), transparent 28rem),
+        radial-gradient(circle at 92% 35%, rgba(0, 230, 118, .035), transparent 25rem),
+        var(--bg);
+      color: var(--text);
       font-family: 'Inter', sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #2c3e50;
-      color: #ecf0f1;
+      line-height: 1.75;
     }
-    
+
+    a {
+      color: inherit;
+    }
+
     header {
-      background-color: #34495e;
-      padding: 10px 20px;
-      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(10, 15, 18, .92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      padding: 15px 5%;
     }
-    
-    header h1 {
-      margin: 0;
-      font-size: 36px;
-      font-family: 'Playfair Display', serif;
-    }
-    
-    nav ul {
-      list-style: none;
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
       display: flex;
-      justify-content: center;
-      gap: 20px;
-      padding: 0;
-      margin: 10px 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
     }
-    
-    nav a {
-      color: #ecf0f1;
+
+    .brand {
+      color: var(--text);
       text-decoration: none;
-      font-size: 18px;
-      position: relative;
+      font-weight: 800;
+      letter-spacing: .16em;
+      font-size: 1rem;
     }
-    
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px 25px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      position: relative;
+      display: inline-block;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 600;
+      transition: color .25s ease;
+    }
+
+    nav a:hover,
+    nav a:focus-visible,
+    nav a[aria-current="page"] {
+      color: var(--accent);
+    }
+
     nav a::after {
       content: '';
       position: absolute;
+      left: 0;
+      bottom: -7px;
       width: 100%;
       height: 2px;
-      bottom: -4px;
-      left: 0;
-      background-color: #3498db;
+      background: var(--accent);
       transform: scaleX(0);
-      transition: transform 0.3s ease;
+      transform-origin: left;
+      transition: transform .25s ease;
     }
-    
-    nav a:hover::after {
+
+    nav a:hover::after,
+    nav a:focus-visible::after,
+    nav a[aria-current="page"]::after {
       transform: scaleX(1);
     }
-    
+
     .container {
-      display: flex;
-      flex-wrap: wrap;
-      margin: 20px;
-      gap: 20px;
+      width: min(1240px, 92%);
+      margin: 48px auto 70px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      align-items: start;
+      gap: 28px;
     }
-    
+
     main {
-      flex: 3;
-      min-height: 500px;
+      min-width: 0;
     }
-    
-    aside {
-      flex: 0.8;
-      background: linear-gradient(45deg, #1a252f, #34495e);
-      padding: 20px;
-      border-radius: 10px;
-      position: sticky;
-      top: 0;
-      color: #ecf0f1;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
-      font-size: 0.9rem;
+
+    .page-intro {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 5vw, 54px);
+      margin-bottom: 28px;
+      background: linear-gradient(135deg, rgba(20, 28, 32, .98), rgba(28, 40, 45, .92));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
     }
-    
-    .content-section {
-      margin-bottom: 40px;
+
+    .page-intro::after {
+      content: '</>';
+      position: absolute;
+      right: 28px;
+      bottom: -30px;
+      color: rgba(0, 230, 118, .055);
+      font: 800 clamp(7rem, 18vw, 13rem)/1 'Roboto Mono', monospace;
+      pointer-events: none;
     }
-    
+
+    .eyebrow {
+      color: var(--accent);
+      font: 400 .75rem/1.5 'Roboto Mono', monospace;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    .page-intro h1 {
+      max-width: 780px;
+      margin: 0 0 18px;
+      color: #fff;
+      font: 600 clamp(2.1rem, 5vw, 3.5rem)/1.15 'Playfair Display', serif;
+    }
+
+    .page-intro h1 span {
+      color: var(--accent);
+    }
+
+    .page-intro p {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .content-section,
+    .community-principles,
+    .community-callout,
     .image-with-caption {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 30px;
+      margin: 0 0 25px;
     }
-    
-    .image-with-caption.left .caption {
-      order: -1;
-    }
-    
-    .image-with-caption .caption {
-      flex: 1;
-      font-size: 1rem;
-      color: #c1fff2;
-      max-width: 400px;
-      line-height: 1.6;
-      font-family: 'Roboto Mono', monospace;
-    }
-    
-    .image-with-caption img {
-      max-width: 100%;
-      height: auto;
+
+    .content-section {
+      padding: 28px 30px;
+      background: linear-gradient(145deg, var(--surface), rgba(20, 28, 32, .78));
+      border: 1px solid var(--border);
       border-radius: 15px;
-      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.6);
-      transition: transform 0.5s ease;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .14);
     }
-    
+
+    .content-section h2,
+    .community-callout h2 {
+      margin: 0 0 15px;
+      color: #f4f8f9;
+      font: 600 1.65rem/1.3 'Playfair Display', serif;
+    }
+
+    .content-section h2::before {
+      content: '// ';
+      color: var(--accent);
+      font: 400 .9em 'Roboto Mono', monospace;
+    }
+
+    .content-section p {
+      margin: 0 0 15px;
+      color: var(--muted);
+      font-size: .96rem;
+    }
+
+    .content-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .content-section ul {
+      margin: 12px 0 18px;
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    .content-section li {
+      margin: 0 0 10px;
+      padding-left: 4px;
+    }
+
+    .content-section li::marker {
+      color: var(--accent);
+    }
+
+    .content-section li strong {
+      color: var(--text);
+    }
+
+    .image-with-caption {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, .8fr);
+      align-items: center;
+      gap: 24px;
+      padding: 17px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .image-with-caption.left .caption {
+      order: 0;
+    }
+
+    .image-with-caption img {
+      display: block;
+      width: 100%;
+      max-height: 310px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      transition: transform .35s ease, border-color .35s ease;
+    }
+
     .image-with-caption img:hover {
-      transform: scale(1.03);
+      transform: scale(1.015);
+      border-color: rgba(0, 230, 118, .5);
     }
-    
-    .back-btn-container {
-      margin-top: 20px;
+
+    .image-with-caption .caption {
+      color: var(--muted);
+      font: 400 .88rem/1.85 'Roboto Mono', monospace;
+      padding: 12px;
+      border-left: 2px solid var(--accent);
     }
-    
-    .back-btn {
-      background-color: #2980b9;
-      color: white;
-      padding: 10px 20px;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      text-decoration: none;
+
+    .community-principles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
     }
-    
-    .back-btn:hover {
-      background-color: #3498db;
+
+    .principle {
+      min-height: 190px;
+      padding: 23px;
+      background: linear-gradient(145deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: transform .25s ease, border-color .25s ease;
     }
-    
-    footer {
-      background-color: #34495e;
-      text-align: center;
-      padding: 10px;
-      font-size: 0.9rem;
+
+    .principle:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 230, 118, .55);
     }
-    
+
+    .principle i {
+      display: inline-flex;
+      color: var(--accent);
+      font-size: 1.35rem;
+      margin-bottom: 13px;
+    }
+
+    .principle h3 {
+      color: var(--text);
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .principle p {
+      color: var(--muted);
+      margin: 0;
+      font-size: .88rem;
+      line-height: 1.7;
+    }
+
+    .community-callout {
+      padding: 30px;
+      background: linear-gradient(125deg, rgba(0, 230, 118, .10), rgba(20, 28, 32, .98) 58%);
+      border: 1px solid rgba(0, 230, 118, .28);
+      border-radius: 15px;
+    }
+
+    .community-callout h2 {
+      color: var(--accent);
+    }
+
+    .community-callout p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    aside {
+      position: sticky;
+      top: 100px;
+      min-width: 0;
+      padding: 19px;
+      background: rgba(20, 28, 32, .92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
     .sidebar-section {
-      margin-bottom: 30px;
+      padding: 5px 0 20px;
+      margin: 0 0 17px;
+      border-bottom: 1px solid var(--border);
     }
-    
+
+    .sidebar-section:last-child {
+      border-bottom: 0;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
     .sidebar-section h3 {
-      font-size: 18px;
-      margin-bottom: 10px;
-      color: #3498db;
+      margin: 0 0 13px;
+      color: var(--accent);
+      font-size: .95rem;
+      font-weight: 700;
     }
-    
+
+    .quote,
+    .tip {
+      margin-bottom: 9px;
+      padding: 11px 12px;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid rgba(41, 55, 60, .8);
+      border-radius: 9px;
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+
     .sidebar-section ul {
       list-style: none;
-      padding-left: 0;
+      padding: 0;
+      margin: 0;
     }
-    
+
     .sidebar-section li {
-      margin: 10px 0;
+      margin: 9px 0;
+      color: var(--muted);
+      font-size: .84rem;
+      overflow-wrap: anywhere;
     }
-    
-    .quote, .tip {
-      background: rgba(0, 0, 0, 0.4);
-      padding: 10px;
-      border-radius: 5px;
-      margin-bottom: 10px;
-    }
-    
+
     .sidebar-section li a {
-      color: #ecf0f1;
+      color: var(--muted);
       text-decoration: none;
+      transition: color .2s ease;
     }
-    
+
     .sidebar-section li a:hover {
-      color: #3498db;
+      color: var(--accent);
     }
-    
-    /* Media Queries for smaller screens */
-    @media (max-width: 768px) {
+
+    .sidebar-section img {
+      display: block;
+      max-width: 100%;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .sidebar-section > div[style*="font-weight"] {
+      color: var(--accent) !important;
+    }
+
+    .sidebar-section p {
+      color: var(--muted) !important;
+    }
+
+    .sidebar-section a i {
+      transition: transform .2s ease;
+    }
+
+    .sidebar-section a:hover i {
+      transform: translateY(-2px);
+    }
+
+    .back-btn-container {
+      margin: 28px 0 0;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 18px;
+      color: var(--bg);
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .25s ease, transform .25s ease;
+    }
+
+    .back-btn:hover {
+      background: #43f49a;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      padding: 22px 16px;
+      color: var(--muted);
+      background: #0d1417;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: .82rem;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
       .container {
-        flex-direction: column;
-        gap: 30px;
+        grid-template-columns: minmax(0, 1fr);
       }
-    
-      main {
-        flex: 1;
-      }
-    
+
       aside {
-        flex: 1;
-        position: relative;
-        top: unset;
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .sidebar-section {
+        margin: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 14px 4%;
+      }
+
+      .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      nav ul {
+        justify-content: flex-start;
+        gap: 8px 17px;
+      }
+
+      nav a {
+        font-size: .82rem;
+      }
+
+      .container {
+        width: 92%;
+        margin: 25px auto 45px;
+        gap: 18px;
+      }
+
+      .page-intro {
+        padding: 27px 22px;
+      }
+
+      .content-section {
+        padding: 23px 20px;
+      }
+
+      .content-section h2,
+      .community-callout h2 {
+        font-size: 1.4rem;
+      }
+
+      .image-with-caption {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        padding: 12px;
+      }
+
+      .image-with-caption .caption {
+        order: 1;
+      }
+
+      .community-principles {
+        grid-template-columns: 1fr;
+      }
+
+      .principle {
+        min-height: 0;
+      }
+
+      .community-callout {
+        padding: 24px 21px;
+      }
+
+      aside {
+        grid-template-columns: 1fr;
+        padding: 17px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
       }
     }
   </style>
 </head>
+
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     const observer = new IntersectionObserver(entries => {
@@ -225,131 +578,231 @@
 
 <body>
 
-  <header data-aos="fade-down" data-aos-duration="1500" data-aos-delay="400">
-    <h1>About</h1>
-    <nav>
-      <ul>
-        <li><a href="index.html" data-aos="fade-right" data-aos-duration="1500" data-aos-delay="400">Home</a></li>
-        <li><a href="about.html" data-aos="fade-right" data-aos-duration="1500" data-aos-delay="400">Moru</a></li>
-        <li><a href="resources.html" data-aos="fade-right" data-aos-duration="1500" data-aos-delay="400">Resources</a></li>
-        <li><a href="challenges.html" data-aos="fade-right" data-aos-duration="1500" data-aos-delay="400">challenges</a></li>
-        <li><a href="vision.html" data-aos="fade-right" data-aos-duration="1500" data-aos-delay="400">Vision</a></li>
-      </ul>
-    </nav>
+  <header data-aos="fade-down" data-aos-duration="900">
+    <div class="header-inner">
+      <a class="brand" href="index.html">MORU<span>.</span></a>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html"aria-current="page">Community</a></li>
+          <li><a href="about.html">About Moru</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="challenges.html">Challenges</a></li>
+          
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <div class="container">
+
     <main>
+
       <div class="content-section" data-aos="fade-up">
-        <h2>About The Website</h2>
-        <p>This site is dedicated to showcasing the dynamic growth of cybersecurity enthusiasts across Africa and highlighting the broader technological renaissance taking place on the continent. While cybersecurity remains at the core of my mission, it’s now clearly recognizable by all that the digital future of Africa is being shaped by more than just security alone.</p>
-        <p>Our platform seeks to inspire and empower a new generation of technologists, developers, and security professionals who are leveraging open-source tools and community-driven solutions to solve real-world problems. Despite facing challenges such as limited access to premium infrastructure and educational resources, we remain committed to building secure, innovative, and sustainable digital ecosystems that serve the unique needs of our communities.</p>
-        <p>Whether you're passionate about ethical hacking, intrigued by AI's potential, or driven by the vision of smarter, safer urban spaces, this space celebrates Africa's resilience, creativity, and untapped potential in shaping the global tech narrative.</p>
+        <h2>A Community for a Safer African Digital Future</h2>
+
+        <p>Cybersecurity is not built by technology alone. It grows through people who are willing to learn, share knowledge, ask difficult questions, and take responsibility for the digital spaces they use and build. This community page reflects a simple belief: Africa's digital progress must be supported by a strong culture of security, collaboration, and practical learning.</p>
+
+        <p>Across the continent, individuals, businesses, public institutions, students, developers, and technology professionals are becoming increasingly connected. That growth creates new opportunities, but it also brings new responsibilities. Digital services need to be designed and operated with security in mind, while users need accessible information that helps them recognize risks and make informed decisions.</p>
+
+        <p>This platform brings together cybersecurity learning resources, practical perspectives, useful tools, and ideas that can help people develop their skills. It is intended for curious beginners as well as experienced practitioners who believe that knowledge becomes more valuable when it is shared.</p>
       </div>
 
       <div class="image-with-caption left" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="400">
-        <div class="caption">Resilience and determination define Africa's cybersecurity journey — fueled by open-source tools and collective innovation. Communities rise despite limitations, shaping a safer, smarter digital space.</div>
-        <img src="images/cyber-security-africa.jpg" alt="Cyber Africa" />
+        <div class="caption">
+          A stronger digital future depends on people: learners, researchers, developers, defenders, and responsible technology users working toward safer systems and more resilient communities.
+        </div>
+
+        <img src="images/cyber-security-africa.jpg" alt="Cybersecurity and digital development in Africa" />
       </div>
 
       <div class="content-section" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400">
-        <h2>Mission Statement</h2>
-        <p>My mission is to inspire and empower a new generation of African cybersecurity professionals who are driven by passion, innovation, and resilience. I rely entirely on open-source tools, proving that a lack of commercial solutions is not a barrier to delivering exceptional results.</p>
+        <h2>Our Purpose</h2>
+
+        <p>The purpose of this community is to make cybersecurity knowledge easier to discover and put into practice. We aim to encourage continuous learning, promote responsible security practices, and highlight the role that local talent can play in protecting Africa's growing digital ecosystem.</p>
+
+        <p>We believe that meaningful progress does not depend solely on expensive tools or access to advanced infrastructure. Open-source technologies, public documentation, practical exercises, peer learning, and consistent effort can provide valuable starting points for people developing their capabilities.</p>
+
+        <p>The goal is not to present cybersecurity as a field reserved for specialists. It is to make the subject more approachable while recognizing that effective security requires discipline, ethical judgment, and a commitment to keep learning.</p>
+      </div>
+
+      <div class="content-section" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400">
+        <h2>What You Will Find Here</h2>
+
+        <p>This website is being developed as a knowledge-sharing space for people interested in cybersecurity and the wider technology landscape. Its content is organized to support exploration, learning, and professional development.</p>
+
+        <ul>
+          <li><strong>Cybersecurity resources:</strong> Learning materials, references, and selected publications that can help readers understand security concepts and develop practical knowledge.</li>
+
+          <li><strong>Challenges and practical learning:</strong> Opportunities to think through technical problems, strengthen analytical skills, and learn through structured exercises.</li>
+
+          <li><strong>Security tools and open-source projects:</strong> Information about tools and technologies that support defensive security, research, testing, and system administration.</li>
+
+          <li><strong>Industry awareness:</strong> Perspectives on emerging threats, security developments, and the changing responsibilities of organizations operating digital services.</li>
+
+          <li><strong>African technology perspectives:</strong> Attention to the opportunities and challenges shaping cybersecurity, digital trust, and technology development across African communities.</li>
+        </ul>
+
+        <p>Content will continue to evolve. The intention is to provide useful starting points and encourage readers to consult original documentation, practice within authorized environments, and develop their understanding beyond a single article or resource.</p>
       </div>
 
       <div class="image-with-caption" data-aos="zoom-in-up" data-aos-duration="1500" data-aos-delay="400">
-        <img src="images/Africa-cyberspace.jpg" alt="Cyber Defense" />
-        <div class="caption">Empowering communities with digital defense knowledge — because the future of Africa depends on secure networks. From student labs to enterprise deployments, we lead with skill and strategy.</div>
+        <img src="images/Africa-cyberspace.jpg" alt="Digital networks and cybersecurity in Africa" />
+
+        <div class="caption">
+          Cybersecurity is a shared responsibility. Awareness, sound engineering, responsible research, and informed decision-making all contribute to a more trusted digital environment.
+        </div>
       </div>
 
       <div class="content-section" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400">
-        <h2>Cybersecurity in Africa</h2>
-        <p>By building strong communities, sharing knowledge, and collaborating across the continent, we aim to bridge the gap in cybersecurity and ensure a safer digital future for Africa. Together, we tackle modern-day security challenges, foster local talent, and advocate for the use of open-source solutions to drive sustainable growth in the tech and security sectors.</p>
+        <h2>Learning, Sharing and Collaboration</h2>
+
+        <p>Cybersecurity is a broad and constantly changing discipline. No individual or organization has all the answers, and no one remains effective by relying only on what they learned yesterday. A strong community creates room for people at different stages of their journeys to exchange ideas, discuss lessons, and learn from one another.</p>
+
+        <p>Students can use shared resources to explore areas of interest and build a foundation. Early-career professionals can strengthen their practical understanding and learn how security principles apply in real environments. Experienced practitioners can contribute perspectives, point others toward reliable references, and help raise the quality of discussion.</p>
+
+        <p>Collaboration also means recognizing the value of different backgrounds. Developers, system administrators, auditors, network engineers, researchers, educators, and policy professionals each see different parts of the security picture. Bringing those perspectives together helps create more complete and realistic approaches to digital protection.</p>
       </div>
 
       <div class="content-section" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400">
-        <h2>About the Builder</h2>
-        <p>This website was built and deployed by Moru William, a cybersecurity engineer with a background in application security engineering, ethical hacking, cloud security engineering, and cybersecurity consultancy. Despite not being a developer by profession, Moru leveraged his extensive expertise in cybersecurity to create and deploy this site using GitHub Pages. The site aims to support and inspire a growing community of cybersecurity professionals in Africa.</p>
+        <h2>Responsible Security and Ethical Practice</h2>
+
+        <p>Technical ability must always be matched by sound judgment. Learning about vulnerabilities and security weaknesses carries a responsibility to respect privacy, authorization, applicable laws, and the people and organizations that depend on digital services.</p>
+
+        <p>Activities involving security testing should take place only in systems you own or are explicitly authorized to assess. When a weakness is discovered, responsible handling means preserving relevant evidence appropriately, avoiding unnecessary access or disruption, and communicating the issue through suitable channels.</p>
+
+        <p>This community supports a constructive approach to cybersecurity: strengthen defenses, share knowledge responsibly, respect the boundaries of authorized work, and treat digital trust as something that must be protected.</p>
+      </div>
+
+      <div class="content-section" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400">
+        <h2>Cybersecurity in the African Context</h2>
+
+        <p>Africa's digital transformation is creating important opportunities in financial technology, mobile money, telecommunications, e-government, education, healthcare, and cloud-based services. These systems help people and organizations access services, connect with one another, and participate in the modern economy.</p>
+
+        <p>As reliance on digital platforms grows, so does the importance of protecting personal information, financial transactions, business operations, and public services. Security needs to be considered throughout the technology lifecycle—from planning and software development to deployment, monitoring, incident response, and ongoing improvement.</p>
+
+        <p>Local context matters. Solutions should account for the realities of the environments in which they are used, including differences in infrastructure, resources, skills, connectivity, and organizational capacity. Building relevant expertise within African communities is therefore an important part of strengthening digital resilience.</p>
+
+        <p>Our interest is in contributing to that wider effort by encouraging accessible learning, practical security awareness, responsible research, and stronger connections between people working across the technology ecosystem.</p>
+      </div>
+
+      <div class="content-section" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400">
+        <h2>How You Can Contribute</h2>
+
+        <p>A useful community is shaped by the people who take part in it. You do not need to be an expert to contribute meaningfully. Curiosity, consistency, respect, and a willingness to share what you learn are valuable starting points.</p>
+
+        <ul>
+          <li>Explore the learning resources and use them to guide your own development.</li>
+          <li>Share reliable articles, tools, events, and educational opportunities with others.</li>
+          <li>Take part in constructive technical discussions and exchange ideas respectfully.</li>
+          <li>Practice security skills in personal labs, training platforms, and other authorized environments.</li>
+          <li>Promote safer digital habits within your school, workplace, organization, or local community.</li>
+          <li>Suggest useful topics or resources that could make this platform more valuable to its readers.</li>
+        </ul>
+
+        <p>Whether you are taking your first steps into cybersecurity or have years of experience, your perspective can help make the learning environment more useful and inclusive.</p>
+      </div>
+
+      <div class="content-section" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400">
+        <h2>About the Platform</h2>
+
+        <p>This platform was created by Moru William and is maintained as an independent knowledge-sharing initiative focused on cybersecurity and technology, with particular interest in the African context. It brings together selected learning resources, technical interests, and perspectives intended to support awareness and continued development.</p>
+
+        <p>The website is built and published using GitHub Pages. Its direction is shaped by the belief that useful technical knowledge should be easier to access and that people across Africa should be encouraged to participate in conversations about the security of the digital systems they increasingly rely on.</p>
+
+        <p>This is an evolving initiative. Its value will come from the quality of the information shared, the responsibility with which it is presented, and the people it encourages to learn and contribute.</p>
       </div>
 
       <div class="back-btn-container" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400">
-        <a href="index.html"><button class="back-btn"><i class="fas fa-arrow-left"></i> Go Back to Home</button></a>
+        <a href="index.html" class="back-btn">
+          <i class="fas fa-arrow-left"></i> Explore the Home Page
+        </a>
       </div>
+
     </main>
 
     <aside class="animate__animated animate__slideInLeft" style="--animate-duration: 1.5s; --animate-delay: 0.4s;">
+
       <div class="sidebar-section">
-        <h3><i class="fas fa-quote-left"></i> Quotes</h3>
+        <h3><i class="fas fa-quote-left" aria-hidden="true"></i> Quotes</h3>
+
         <div class="quote">"The best way to predict the future is to invent it." – Alan Kay</div>
         <div class="quote">"Cybersecurity is not a product, but a process." – Bruce Schneier</div>
         <div class="quote">"Security is always excessive until it’s not enough." – Robbie Sinclair</div>
         <div class="quote">"The most secure system is the one that is impossible to attack." – Unknown</div>
         <div class="quote">"Technology is best when it brings people together." – Matt Mullenweg</div>
       </div>
-    
+
       <div class="sidebar-section">
-        <h3><i class="fas fa-tools"></i> Quick Tips</h3>
+        <h3><i class="fas fa-tools" aria-hidden="true"></i> Quick Tips</h3>
+
         <div class="tip">Use multi-factor authentication (MFA) on everything.</div>
         <div class="tip">Stay updated with CVEs and industry trends.</div>
         <div class="tip">Explore bug bounty platforms to build skills.</div>
         <div class="tip">Learn how to encrypt your data and communications.</div>
         <div class="tip">Always back up your important data regularly.</div>
       </div>
-    
+
       <div class="sidebar-section">
-        <h3><i class="fas fa-link"></i> Connect with Moru</h3>
+        <h3><i class="fas fa-link" aria-hidden="true"></i> Connect with Moru</h3>
+
         <ul>
           <li>📍 Kampala, Uganda</li>
           <li>📞 Private</li>
-          <li>🌐 <a href="https://moru777.github.io/moru/" target="_blank">Website</a></li>
+          <li>🌐 <a href="https://moru777.github.io/moru/" target="_blank" rel="noopener noreferrer">Website</a></li>
           <li>✉️ <a href="mailto:moruwilliam7@gmail.com">moruwilliam7@gmail.com</a></li>
-          <li>🔗 <a href="https://www.linkedin.com/in/moru-william" target="_blank">LinkedIn</a></li>
-          <li>🐙 <a href="https://github.com/moru777" target="_blank">GitHub</a></li>
-          <li>🐦 <a href="https://twitter.com/moru_Botmaster" target="_blank">Twitter</a></li>
+          <li>🔗 <a href="https://www.linkedin.com/in/moru-william" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li>🐙 <a href="https://github.com/moru777" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li>🐦 <a href="https://twitter.com/moru_Botmaster" target="_blank" rel="noopener noreferrer">Twitter</a></li>
         </ul>
       </div>
-    
+
       <div class="sidebar-section">
-        <h3><i class="fas fa-share-alt"></i> Share This Page</h3>
+        <h3><i class="fas fa-share-alt" aria-hidden="true"></i> Share This Page</h3>
+
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <a href="https://twitter.com/intent/tweet?text=Check%20out%20this%20cyber%20Africa%20page%20by%20Moru!&url=https://moru777.github.io/moru/" target="_blank" title="Share on Twitter">
             <i class="fab fa-twitter" style="color: #1DA1F2; font-size: 24px;"></i>
           </a>
+
           <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://moru777.github.io/moru/&title=Cybersecurity%20in%20Africa" target="_blank" title="Share on LinkedIn">
             <i class="fab fa-linkedin" style="color: #0077B5; font-size: 24px;"></i>
           </a>
+
           <a href="https://www.facebook.com/sharer/sharer.php?u=https://moru777.github.io/moru/" target="_blank" title="Share on Facebook">
             <i class="fab fa-facebook" style="color: #3b5998; font-size: 24px;"></i>
           </a>
+
           <a href="mailto:?subject=Check%20this%20out!&body=Check%20out%20this%20awesome%20cybersecurity%20page:%20https://moru777.github.io/moru/" title="Share via Email">
             <i class="fas fa-envelope" style="color: #e67e22; font-size: 24px;"></i>
           </a>
         </div>
       </div>
 
-      
       <div class="sidebar-section" style="text-align: center;">
-        <div style="font-weight: bold; color: #3498db; margin-bottom: 8px;">SPONSORED BY KAMPALA CYBER LAB</div>
+        <div style="font-weight: bold; color: #3498db; margin-bottom: 8px;">
+          SPONSORED BY KAMPALA CYBER LAB
+        </div>
+
         <img src="images/kla.webp" alt="Kampala Cyber Lab Logo" style="max-width: 100%; border-radius: 10px;" />
+
         <p style="margin-top: 10px; font-size: 0.85rem; color: #bdc3c7;">
           Kampala Cyber Lab is a cybersecurity firm founded by William Moru and registered under Ugandan company law. The lab is committed to advancing digital security through research, innovation, and community-driven solutions.
         </p>
       </div>
-      
-      
-      
+
     </aside>
-    
-    
+
   </div>
 
   <footer data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400">
-    <p>&copy; 2025 Moru William. All Rights Reserved.</p>
+    <p>&copy; 2026 Moru William. All Rights Reserved.</p>
   </footer>
 
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script>
     AOS.init();
   </script>
+
 </body>
 </html>
